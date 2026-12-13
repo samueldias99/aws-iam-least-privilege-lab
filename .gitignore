@@ -1,0 +1,28 @@
+# Ambientes virtuais Python
+.venv/
+venv/
+env/
+
+# Cache e artefatos Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Segredos, chaves e credenciais locais
+.env
+.env.*
+*.pem
+*.key
+.aws/
+
+# Relatórios JSON temporários gerados pelo script de auditoria
+*audit-report*.json
+*report*.json
+*.tmp.json
+output.json
+
+# Arquivos de sistema e IDEs
+.DS_Store
+.vscode/
+.idea/

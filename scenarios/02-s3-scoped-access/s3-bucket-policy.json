@@ -1,0 +1,55 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyInsecureTransportNonHTTPS",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:*",
+      "Resource": [
+        "arn:aws:s3:::corp-app-logs-prod",
+        "arn:aws:s3:::corp-app-logs-prod/*"
+      ],
+      "Condition": {
+        "Bool": {
+          "aws:SecureTransport": "false"
+        }
+      }
+    },
+    {
+      "Sid": "DenyAccessOutsideApprovedVPCEndpoint",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:*",
+      "Resource": [
+        "arn:aws:s3:::corp-app-logs-prod",
+        "arn:aws:s3:::corp-app-logs-prod/*"
+      ],
+      "Condition": {
+        "StringNotEquals": {
+          "aws:SourceVpce": "vpce-0a1b2c3d4e5f67890"
+        }
+      }
+    },
+    {
+      "Sid": "AllowAppRoleScopedAccessViaVPCE",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::123456789012:role/ec2-app-logs-role"
+      },
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject"
+      ],
+      "Resource": "arn:aws:s3:::corp-app-logs-prod/app-logs/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:SourceVpce": "vpce-0a1b2c3d4e5f67890"
+        },
+        "Bool": {
+          "aws:SecureTransport": "true"
+        }
+      }
+    }
+  ]
+}
